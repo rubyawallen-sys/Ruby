@@ -246,6 +246,33 @@ input { font-size: 20px; }
   cursor: pointer;
 }
 
+#postcard {
+  min-height: 100vh;
+  min-height: 100dvh;
+  background-color: #1aa6c4;
+  background-image: url("/lembongan-water-bg.jpg");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.postcard-card {
+  background: #FFFFFF;
+  box-shadow:
+    0 22px 48px rgba(8, 42, 54, 0.22),
+    0 6px 16px rgba(8, 42, 54, 0.12);
+}
+
+.landing-clock {
+  color: #16343c;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 999px;
+  box-shadow: 0 8px 22px rgba(8, 42, 54, 0.16);
+  padding: 8px 16px;
+}
+
 .pill-button {
   display: inline-flex;
   align-items: center;
