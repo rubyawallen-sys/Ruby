@@ -4,8 +4,8 @@
     constructor() {
       this.state = {
         entered: false,
-        intro: "front",
-        guestName: "friend",
+        intro: "envelope",
+        guestName: "Lucy",
         islandTime: "Right now on Nusa Lembongan",
         islandHour: 12,
         won: false,
@@ -30,25 +30,40 @@
     render() {
       const st = this.state;
       const entered = !!st.entered;
-      const intro = st.intro || "front";
+      const intro = st.intro || "envelope";
       const showTrip = !entered && intro === "trip";
       const showPostcard = !entered && intro !== "trip";
+      const opening = intro === "opening";
 
       const introEl = document.getElementById("intro");
       const invitation = document.getElementById("invitation");
       const postcard = document.getElementById("postcard");
       const trip = document.getElementById("trip");
+      const envelope = document.getElementById("envelope");
       const front = document.getElementById("postcard-front");
       const back = document.getElementById("postcard-back");
+      const card = document.querySelector(".landing-card");
       if (introEl) introEl.hidden = entered;
       if (invitation) invitation.hidden = !entered;
       if (postcard) postcard.hidden = !showPostcard;
       if (trip) trip.hidden = !showTrip;
-      if (front) front.hidden = intro !== "front";
+      if (envelope) {
+        envelope.hidden = intro !== "envelope" && !opening;
+        envelope.classList.toggle("is-open", opening);
+        envelope.disabled = opening;
+      }
+      if (card) {
+        card.classList.toggle("is-opening", opening);
+        card.classList.toggle("is-tall", intro === "front" || intro === "back" || opening);
+      }
+      if (front) {
+        front.hidden = intro !== "front" && !opening;
+        front.classList.toggle("slide-out", opening);
+      }
       if (back) back.hidden = intro !== "back";
 
       document.querySelectorAll("[data-guest-name]").forEach((el) => {
-        el.textContent = st.guestName || "friend";
+        el.textContent = st.guestName || "Lucy";
       });
 
       const timeEl = document.getElementById("island-time");
@@ -91,6 +106,7 @@
         const el = document.getElementById(id);
         if (el) el.addEventListener(event, fn);
       };
+      on("envelope", "click", () => this.openEnvelope());
       on("turn-over", "click", () => this.setState({ intro: "back" }));
       on("start-trip", "click", () => {
         this.setState({ intro: "trip" });
@@ -219,7 +235,7 @@
           if (copy) {
             copy.textContent = days.includes("declined")
               ? "Thank you for letting us know. We'll miss you, and we're glad you wrote."
-              : "We've got your reply, and we can't wait to see you on Lembongan.";
+              : "We've got your reply, and we can't wait to see you on Lembongan. We have a wedding concierge service who will be in touch after you RSVP to help book your water shuttle and accommodation.";
           }
           if (thanks) thanks.hidden = false;
         } catch (err) {
@@ -232,6 +248,16 @@
       });
     }
 
+    openEnvelope() {
+      if (!this.state || this.state.intro !== "envelope") return;
+      this.startPostcardMusic();
+      this.setState({ intro: "opening" });
+      const reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.setTimeout(() => {
+        if (this.state && this.state.intro === "opening") this.setState({ intro: "front" });
+      }, reduce ? 80 : 980);
+    }
+
     readGuest() {
       let name = "";
       try {
@@ -239,7 +265,7 @@
         name = params.get("to") || params.get("guest") || "";
         if (!name) {
           const shown = document.querySelector("[data-guest-name]");
-          if (shown && shown.textContent && shown.textContent.trim().toLowerCase() !== "friend") {
+          if (shown && shown.textContent && shown.textContent.trim().toLowerCase() !== "lucy") {
             name = shown.textContent.trim();
           }
         }

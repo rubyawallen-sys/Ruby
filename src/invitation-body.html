@@ -19,7 +19,19 @@
 <svg id="clock-moon" hidden aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
 <span id="island-time">Right now on Nusa Lembongan</span>
 </p>
-<div id="postcard-front" class="sk frame postcard-card" style="background: #FFFFFF; border-radius: 12px; padding: 30px 30px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<button type="button" id="envelope" class="envelope sk frame" aria-label="Open the envelope">
+<span class="envelope-flap" aria-hidden="true"></span>
+<svg class="envelope-lines" aria-hidden="true" viewBox="0 0 560 320" preserveAspectRatio="none">
+<path d="M22 20 L280 132 L538 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
+</svg>
+<span class="envelope-stamp" aria-hidden="true">
+<img src="/assets/1c2a749a0dddb8bffef23cf632ef1b0d.png" alt="">
+<span>Lembongan</span>
+</span>
+<span class="envelope-to">For <span data-guest-name>{{GUEST_NAME}}</span></span>
+<span class="envelope-cue">Tap to open</span>
+</button>
+<div id="postcard-front" hidden class="sk frame postcard-card" style="background: #FFFFFF; border-radius: 12px; padding: 30px 30px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div class="pc-grid" style="display: grid; grid-template-columns: 1.15fr 2px 1fr; gap: 28px; text-align: left">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: clamp(34px, 5vw, 50px); line-height: 1.05">Dear <span data-guest-name>{{GUEST_NAME}}</span>,</p>
@@ -191,9 +203,9 @@
 <div id="stay" style="display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase">Where to stay</h2>
 <p style="margin: 0">{{WHERE_TO_STAY}}</p>
-<p style="margin: 0">Need help finding a room? Tell us on your RSVP and we'll sort it out with you.</p>
 </div>
 </div>
+<p style="max-width: 1120px; margin: 40px auto 0">We have a wedding concierge service who will be in touch after you RSVP to help book your water shuttle and accommodation.</p>
 </section>
 
 <section id="rsvp" class="skt" style="background: #F4F1EA; padding: 88px 24px">
@@ -230,7 +242,7 @@
 <div id="rsvp-thanks" class="rsvp-thanks" hidden>
 <div class="beat" style="width: 120px"><img class="boil" src="/assets/c43f8ec45037325b9d16804b53f9f8c5.png" alt="" style="width: 120px; height: auto; display: block"></div>
 <h2>Thank you</h2>
-<p id="rsvp-thanks-copy">We've got your reply, and we can't wait to see you on Lembongan.</p>
+<p id="rsvp-thanks-copy">We've got your reply, and we can't wait to see you on Lembongan. We have a wedding concierge service who will be in touch after you RSVP to help book your water shuttle and accommodation.</p>
 </div>
 </section>
 

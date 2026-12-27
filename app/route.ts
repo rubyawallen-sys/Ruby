@@ -18,7 +18,7 @@ function guestName(url: URL): string {
     .replace(/[^\p{L}\p{M} '&.-]/gu, "")
     .trim()
     .slice(0, 40);
-  return name || "friend";
+  return name || "Lucy";
 }
 
 export async function GET(request: Request) {
