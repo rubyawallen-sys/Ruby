@@ -15,10 +15,12 @@ export async function GET() {
   const rows = await listRsvps();
   const header = [
     "name",
+    "email",
     "phone",
     "days",
     "arriving",
     "leaving",
+    "postalAddress",
     "accommodation",
     "dietary",
     "song",
@@ -29,10 +31,12 @@ export async function GET() {
     ...rows.map((row) =>
       [
         row.name,
+        row.email,
         row.phone,
         row.days.map(dayLabel).join("; "),
         row.arriving ?? "",
         row.leaving ?? "",
+        row.postalAddress,
         row.accommodation,
         row.dietary,
         row.song,

@@ -4,10 +4,12 @@ import type { RsvpInput, RsvpRecord } from "./rsvp";
 type Row = {
   id: string;
   name: string;
+  email: string;
   phone: string;
   days: string[] | string;
   arriving: string | Date | null;
   leaving: string | Date | null;
+  postal_address: string;
   accommodation: string;
   dietary: string;
   song: string;
@@ -35,10 +37,12 @@ function mapRow(row: Row): RsvpRecord {
   return {
     id: row.id,
     name: row.name,
+    email: row.email ?? "",
     phone: row.phone ?? "",
     days: asDays(row.days),
     arriving: asDate(row.arriving),
     leaving: asDate(row.leaving),
+    postalAddress: row.postal_address ?? "",
     accommodation: row.accommodation ?? "",
     dietary: row.dietary ?? "",
     song: row.song ?? "",
@@ -48,15 +52,17 @@ function mapRow(row: Row): RsvpRecord {
 
 export async function insertRsvp(input: RsvpInput): Promise<RsvpRecord> {
   const rows = await sql<Row>(
-    `insert into rsvps (name, phone, days, arriving, leaving, accommodation, dietary, song)
-     values ($1, $2, $3::text[], $4::date, $5::date, $6, $7, $8)
-     returning id, name, phone, days, arriving, leaving, accommodation, dietary, song, submitted_at`,
+    `insert into rsvps (name, email, phone, days, arriving, leaving, postal_address, accommodation, dietary, song)
+     values ($1, $2, $3, $4::text[], $5::date, $6::date, $7, $8, $9, $10)
+     returning id, name, email, phone, days, arriving, leaving, postal_address, accommodation, dietary, song, submitted_at`,
     [
       input.name,
+      input.email,
       input.phone,
       input.days,
       input.arriving,
       input.leaving,
+      input.postalAddress,
       input.accommodation,
       input.dietary,
       input.song,
@@ -67,7 +73,7 @@ export async function insertRsvp(input: RsvpInput): Promise<RsvpRecord> {
 
 export async function listRsvps(): Promise<RsvpRecord[]> {
   const rows = await sql<Row>(
-    `select id, name, phone, days, arriving, leaving, accommodation, dietary, song, submitted_at
+    `select id, name, email, phone, days, arriving, leaving, postal_address, accommodation, dietary, song, submitted_at
      from rsvps
      order by submitted_at desc`,
   );

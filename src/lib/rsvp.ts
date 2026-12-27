@@ -9,10 +9,12 @@ export type DayId = (typeof DAY_OPTIONS)[number]["id"];
 
 export type RsvpInput = {
   name: string;
+  email: string;
   phone: string;
   days: DayId[];
   arriving: string | null;
   leaving: string | null;
+  postalAddress: string;
   accommodation: string;
   dietary: string;
   song: string;
@@ -30,6 +32,18 @@ function cleanText(value: unknown, max: number): string {
   return value.replace(/\s+/g, " ").trim().slice(0, max);
 }
 
+function cleanAddress(value: unknown, max: number): string {
+  if (typeof value !== "string") return "";
+  return value
+    .replace(/\r\n/g, "\n")
+    .split("\n")
+    .map((line) => line.replace(/[^\S\n]+/g, " ").trim())
+    .join("\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim()
+    .slice(0, max);
+}
+
 function cleanDate(value: unknown): string | null {
   if (value == null || value === "") return null;
   if (typeof value !== "string") return null;
@@ -45,6 +59,12 @@ export function parseRsvp(body: unknown): { ok: true; value: RsvpInput } | { ok:
   const raw = body as Record<string, unknown>;
   const name = cleanText(raw.name, 80);
   if (!name) return { ok: false, error: "Please add your name." };
+
+  const email = cleanText(raw.email, 120).toLowerCase();
+  if (!email) return { ok: false, error: "Please add your email." };
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+    return { ok: false, error: "Please check your email address." };
+  }
 
   const daysRaw = Array.isArray(raw.days) ? raw.days : [];
   const days = [...new Set(daysRaw.filter((d): d is DayId => typeof d === "string" && DAY_IDS.has(d)))];
@@ -65,10 +85,12 @@ export function parseRsvp(body: unknown): { ok: true; value: RsvpInput } | { ok:
     ok: true,
     value: {
       name,
+      email,
       phone: cleanText(raw.phone, 40),
       days,
       arriving,
       leaving,
+      postalAddress: cleanAddress(raw.postalAddress, 400),
       accommodation: cleanText(raw.accommodation, 300),
       dietary: cleanText(raw.dietary, 300),
       song: cleanText(raw.song, 200),
