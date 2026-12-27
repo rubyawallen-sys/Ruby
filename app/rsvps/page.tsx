@@ -71,10 +71,12 @@ export default async function RsvpsPage() {
             <thead>
               <tr>
                 <th>Name</th>
+                <th>Email</th>
                 <th>Phone</th>
                 <th>Days</th>
                 <th>Arriving</th>
                 <th>Leaving</th>
+                <th>Postal address</th>
                 <th>Stay</th>
                 <th>Food</th>
                 <th>Song</th>
@@ -85,13 +87,15 @@ export default async function RsvpsPage() {
               {rows.map((row) => (
                 <tr key={row.id}>
                   <td>{row.name}</td>
-                  <td>{row.phone || "—"}</td>
+                  <td>{row.email || "-"}</td>
+                  <td>{row.phone || "-"}</td>
                   <td>{row.days.map(dayLabel).join(", ")}</td>
-                  <td>{row.arriving || "—"}</td>
-                  <td>{row.leaving || "—"}</td>
-                  <td>{row.accommodation || "—"}</td>
-                  <td>{row.dietary || "—"}</td>
-                  <td>{row.song || "—"}</td>
+                  <td>{row.arriving || "-"}</td>
+                  <td>{row.leaving || "-"}</td>
+                  <td style={{ whiteSpace: "pre-wrap" }}>{row.postalAddress || "-"}</td>
+                  <td>{row.accommodation || "-"}</td>
+                  <td>{row.dietary || "-"}</td>
+                  <td>{row.song || "-"}</td>
                   <td>{formatWhen(row.submittedAt)}</td>
                 </tr>
               ))}

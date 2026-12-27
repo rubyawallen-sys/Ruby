@@ -1,4 +1,4 @@
-/* Ruby and Jürgen wedding invitation — postcard, game, film, RSVP. */
+/* Ruby and Jürgen wedding invitation: postcard, game, film, RSVP. */
 (function () {
   class Invitation {
     constructor() {
@@ -195,10 +195,18 @@
         const status = document.getElementById("rsvp-status");
         const send = document.getElementById("rsvp-send");
         const name = (document.getElementById("rsvp-name") || {}).value || "";
+        const email = (document.getElementById("rsvp-email") || {}).value || "";
         const days = boxes.filter((box) => box.checked).map((box) => box.value);
         if (!name.trim()) {
           if (status) {
             status.textContent = "Please add your name.";
+            status.classList.add("error");
+          }
+          return;
+        }
+        if (!email.trim()) {
+          if (status) {
+            status.textContent = "Please add your email.";
             status.classList.add("error");
           }
           return;
@@ -211,7 +219,7 @@
           return;
         }
         if (status) {
-          status.textContent = "Sending…";
+          status.textContent = "Sending...";
           status.classList.remove("error");
         }
         if (send) send.disabled = true;
@@ -221,10 +229,12 @@
             headers: { "content-type": "application/json" },
             body: JSON.stringify({
               name,
+              email,
               phone: (document.getElementById("rsvp-phone") || {}).value || "",
               days,
               arriving: (document.getElementById("rsvp-arriving") || {}).value || "",
               leaving: (document.getElementById("rsvp-leaving") || {}).value || "",
+              postalAddress: (document.getElementById("rsvp-postal") || {}).value || "",
               accommodation: (document.getElementById("rsvp-accommodation") || {}).value || "",
               dietary: (document.getElementById("rsvp-dietary") || {}).value || "",
               song: (document.getElementById("rsvp-song") || {}).value || "",
@@ -238,9 +248,19 @@
           const thanks = document.getElementById("rsvp-thanks");
           const copy = document.getElementById("rsvp-thanks-copy");
           if (copy) {
-            copy.textContent = days.includes("declined")
-              ? "Thank you for letting us know. We'll miss you, and we're glad you wrote."
-              : "We've got your reply, and we can't wait to see you on Lembongan. We have a wedding concierge service who will be in touch after you RSVP to help book your water shuttle and accommodation.";
+            const conciergeEmail = "concierge@rubyandjuergen.com";
+            const base = days.includes("declined")
+              ? "Thank you for letting us know. We'll miss you, and we're glad you wrote. Island Concierge can still help if anything changes."
+              : "We've got your reply, and we can't wait to see you on Lembongan. Island Concierge will be in touch to help book your water shuttle and accommodation.";
+            let extra = " A confirmation email will follow once mail is connected.";
+            if (data.emailSent) extra = " We've sent a confirmation to your email.";
+            else if (data.emailConfigured) extra = " We couldn't send the confirmation email just now.";
+            copy.textContent = "";
+            copy.append(document.createTextNode(`${base} You can also write to `));
+            const mail = document.createElement("a");
+            mail.href = `mailto:${conciergeEmail}`;
+            mail.textContent = conciergeEmail;
+            copy.append(mail, document.createTextNode(`.${extra}`));
           }
           if (thanks) thanks.hidden = false;
         } catch (err) {

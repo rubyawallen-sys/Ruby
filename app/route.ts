@@ -29,7 +29,8 @@ export async function GET(request: Request) {
     .replaceAll("{{PONTOON_TIME}}", escapeHtml(siteConfig.pontoonTime))
     .replaceAll("{{WHERE_TO_STAY}}", escapeHtml(siteConfig.whereToStay))
     .replaceAll("{{RSVP_DEADLINE}}", escapeHtml(siteConfig.rsvpDeadline))
-    .replaceAll("{{CONTACT_EMAIL}}", escapeHtml(siteConfig.contactEmail));
+    .replaceAll("{{CONTACT_EMAIL}}", escapeHtml(siteConfig.contactEmail))
+    .replaceAll("{{CONCIERGE_EMAIL}}", escapeHtml(siteConfig.conciergeEmail));
 
   const html = `<!doctype html>
 <html lang="en">

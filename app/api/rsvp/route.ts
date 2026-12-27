@@ -1,5 +1,6 @@
 import { insertRsvp } from "@/src/lib/rsvp-store";
 import { parseRsvp } from "@/src/lib/rsvp";
+import { sendConfirmationEmail } from "@/src/lib/rsvp-email";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -26,7 +27,7 @@ function limited(key: string): boolean {
 
 export async function POST(request: Request) {
   const length = Number(request.headers.get("content-length") ?? "0");
-  if (length > 8000) {
+  if (length > 10000) {
     return Response.json({ error: "That RSVP is too long." }, { status: 413 });
   }
   if (limited(clientKey(request))) {
@@ -50,7 +51,14 @@ export async function POST(request: Request) {
 
   try {
     const saved = await insertRsvp(parsed.value);
-    return Response.json({ ok: true, id: saved.id, submittedAt: saved.submittedAt });
+    const email = await sendConfirmationEmail(parsed.value);
+    return Response.json({
+      ok: true,
+      id: saved.id,
+      submittedAt: saved.submittedAt,
+      emailSent: email.sent,
+      emailConfigured: email.configured,
+    });
   } catch {
     return Response.json({ error: "We couldn't save that just now. Please try again." }, { status: 500 });
   }

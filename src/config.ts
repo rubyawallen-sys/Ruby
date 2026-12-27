@@ -1,6 +1,6 @@
 /**
  * Wedding invitation copy that is still being finalised.
- * Update the values below and republish — nothing else needs to change.
+ * Update the values below and republish. Nothing else needs to change.
  *
  * Draft placeholders from the original invitation, and the defaults used now:
  * - Sunday pontoon time          was [TIME]                         → "Time to follow"
@@ -22,6 +22,9 @@ export const siteConfig = {
 
   /** Footer contact address. */
   contactEmail: "ruby.a.wallen@gmail.com",
+
+  /** Wedding concierge contact address. */
+  conciergeEmail: "concierge@rubyandjuergen.com",
 } as const;
 
 export type SiteConfig = typeof siteConfig;
