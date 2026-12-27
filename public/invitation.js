@@ -297,6 +297,26 @@ this.setState({ entered: true, playing: playing });
 this.startFilm();
 try { window.scrollTo(0, 0); } catch (e) {}
 }
+    startWaterLoop() {
+      const video = document.getElementById("water-loop");
+      if (!video) return;
+      video.muted = true;
+      video.defaultMuted = true;
+      video.playsInline = true;
+      video.setAttribute("muted", "");
+      video.setAttribute("playsinline", "");
+      const mq = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
+      const sync = () => {
+        if (mq && mq.matches) {
+          video.pause();
+          return;
+        }
+        const p = video.play();
+        if (p && p.catch) p.catch(() => {});
+      };
+      sync();
+      if (mq && mq.addEventListener) mq.addEventListener("change", sync);
+    }
     startPostcardMusic() {
       if (this.musicStoppedByUser || (this.state && this.state.muted)) return;
       const a = document.getElementById("gamelan-audio");
@@ -1000,6 +1020,7 @@ this.ell(x, y, s * 0.18, s * 0.18, { w: 1.5, fill: '#111', j: 0.3 });
     app.bind();
     app.render();
     app.readGuest();
+    app.startWaterLoop();
     app.startPostcardMusic();
     app.tickClock();
     app.clockIv = setInterval(() => app.tickClock(), 20000);
