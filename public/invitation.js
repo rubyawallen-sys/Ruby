@@ -464,7 +464,7 @@ R: load('/assets/4b4cd9652fdd892b15de099aabfd829e.png'),
 sun: load('/assets/1c2a749a0dddb8bffef23cf632ef1b0d.png'),
 heart: load('/assets/c43f8ec45037325b9d16804b53f9f8c5.png')
 };
-if (document.fonts && document.fonts.load) document.fonts.load('40px "Ruby Jurgen Hand"');
+if (document.fonts && document.fonts.load) document.fonts.load('40px "Ruby Jurgen Hand"'); document.fonts.load('700 40px "Ruby Jurgen Hand"');
 this.mode = 'title'; this.t = 0; this.seed = 1; this.lastBoil = 0; this.scroll = 0;
 this.stageIdx = 0; this.lives = 3; this.obs = []; this.dist = 0;
 this.px = 190; this.py = 440; this.vy = 0; this.inv = 0;
@@ -618,7 +618,7 @@ for (let i = 0; i < n; i++) { const a = (i / n) * Math.PI * 2; pts.push([cx + Ma
 this.path(pts, Object.assign({ closed: true }, opt || {}));
 }
 fitText(s, x, y, size, maxW) {
-const ctx = this.ctx; ctx.font = size + 'px "Ruby Jurgen Hand", sans-serif';
+const ctx = this.ctx; ctx.font = '700 ' + size + 'px "Ruby Jurgen Hand"';
 const w = ctx.measureText(String(s).toUpperCase()).width;
 const sz = w > maxW ? size * maxW / w : size;
 this.text(s, x, y, sz); return Math.min(w, maxW) * (sz / size) / (w > maxW ? sz / size : 1);
@@ -626,7 +626,7 @@ this.text(s, x, y, sz); return Math.min(w, maxW) * (sz / size) / (w > maxW ? sz 
 panel(lines, cy) {
 const ctx = this.ctx, ui = this.ui || 1, maxW = 860;
 const items = lines.map(([t, sz]) => {
-let size = sz * ui; ctx.font = size + 'px "Ruby Jurgen Hand", sans-serif';
+let size = sz * ui; ctx.font = '700 ' + size + 'px "Ruby Jurgen Hand"';
 let w = ctx.measureText(String(t).toUpperCase()).width;
 if (w > maxW) { size = size * maxW / w; w = maxW; }
 return { t: t, size: size, w: w };
@@ -641,7 +641,7 @@ for (const i of items) { this.text(i.t, 480, y + i.size / 2, i.size); y += i.siz
 }
 text(s, x, y, size, align) {
 const ctx = this.ctx; ctx.fillStyle = '#2A2926'; ctx.textAlign = align || 'center'; ctx.textBaseline = 'middle';
-ctx.font = size + 'px "Ruby Jurgen Hand", sans-serif'; ctx.fillText(String(s).toUpperCase(), x + this.j(0.6), y + this.j(0.6));
+ctx.font = '700 ' + size + 'px "Ruby Jurgen Hand"'; ctx.fillText(String(s).toUpperCase(), x + this.j(0.6), y + this.j(0.6));
 }
 head(which, x, y, h, flip) {
 const img = this.img[which]; if (!img || !img.complete || !img.naturalWidth) return;
@@ -903,7 +903,7 @@ break;
 }
 }
 signpost(x, g, label) {
-const ctx = this.ctx; ctx.font = '28px "Ruby Jurgen Hand", sans-serif';
+const ctx = this.ctx; ctx.font = '700 28px "Ruby Jurgen Hand"';
 const hw = Math.max(70, ctx.measureText(label).width / 2 + 22);
 this.path([[x, g], [x, g - 108]], { w: 5 });
 this.path([[x - hw, g - 150], [x + hw, g - 150], [x + hw, g - 108], [x - hw, g - 108]], { closed: true, sharp: true, w: 4, fill: '#fff' });

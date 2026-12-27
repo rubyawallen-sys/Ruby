@@ -1,6 +1,16 @@
 @font-face {
   font-family: "Ruby Jurgen Hand";
-  src: url("/assets/255c532151502f4176900bff574265f6.woff2") format("woff2");
+  src: url("/fonts/ruby-jurgen-regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Ruby Jurgen Hand";
+  src: url("/fonts/ruby-jurgen-bold.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
   font-display: swap;
 }
 
@@ -12,18 +22,27 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; overflow-x: hidden; }
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  font-family: "Ruby Jurgen Hand";
+  font-kerning: normal;
+  font-synthesis: none;
+}
 
 body {
   margin: 0;
   overflow-x: hidden;
   background: var(--paper);
   color: var(--ink);
-  font-family: "Ruby Jurgen Hand", "DM Sans", sans-serif;
+  font-family: "Ruby Jurgen Hand";
+  font-weight: 400;
+  font-kerning: normal;
+  font-synthesis: none;
   font-size: 21px;
   line-height: 1.5;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 a { color: var(--ink); }
@@ -208,11 +227,14 @@ input { font-size: 20px; }
 .site-shell {
   background: var(--paper);
   color: var(--ink);
-  font-family: "Ruby Jurgen Hand", "DM Sans", sans-serif;
+  font-family: "Ruby Jurgen Hand";
+  font-weight: 400;
+  font-kerning: normal;
+  font-synthesis: none;
   font-size: 21px;
   line-height: 1.5;
   text-transform: uppercase;
-  letter-spacing: 0.02em;
+  letter-spacing: 0.01em;
 }
 
 .site-header {
@@ -526,10 +548,10 @@ input { font-size: 20px; }
 }
 .rsvp-thanks h2 {
   margin: 0;
-  font-weight: 400;
+  font-weight: 700;
   font-size: clamp(40px, 6vw, 64px);
-  line-height: 1;
-  letter-spacing: 0.06em;
+  line-height: 1.12;
+  letter-spacing: 0.04em;
 }
 .rsvp-thanks p { margin: 0; max-width: 42em; }
 
@@ -542,7 +564,7 @@ input { font-size: 20px; }
 }
 .admin h1 {
   margin: 0 0 8px;
-  font-weight: 400;
+  font-weight: 700;
   font-size: 48px;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -596,4 +618,48 @@ input { font-size: 20px; }
   padding: 10px 8px;
   vertical-align: top;
 }
-.admin th { font-weight: 500; }
+.admin th { font-weight: 700; }
+
+h1, h2, h3,
+.site-header a,
+.site-header nav,
+.envelope-to,
+.envelope-cue,
+.envelope-stamp,
+.landing-clock,
+.pill,
+.pill-button,
+button,
+.rsvp-thanks h2,
+.admin h1,
+.admin th,
+.admin-form button,
+.admin-button {
+  font-weight: 700;
+  font-kerning: normal;
+  font-synthesis: none;
+}
+
+h1, h2, h3, .rsvp-thanks h2 {
+  line-height: 1.12;
+}
+
+.envelope-stamp { font-size: 13px; line-height: 1.15; }
+.envelope-cue { font-size: 18px; letter-spacing: 0.04em; }
+.landing-clock { font-weight: 700; }
+input, textarea, input[type="date"] {
+  font-family: "Ruby Jurgen Hand";
+  font-size: 21px;
+  font-weight: 400;
+  font-kerning: normal;
+  font-synthesis: none;
+}
+.postcard-card [data-guest-name] { font-weight: 700; }
+
+@media (max-width: 640px) {
+  #postcard .landing-clock,
+  #postcard .landing-card.is-tall .landing-clock {
+    font-size: 16px;
+    font-weight: 700;
+  }
+}

@@ -39,9 +39,8 @@ export async function GET(request: Request) {
 <title>Ruby and Jürgen, Bali 2027</title>
 <meta name="description" content="Ruby and Jürgen are getting married on Nusa Lembongan.">
 <link rel="icon" href="/assets/1c2a749a0dddb8bffef23cf632ef1b0d.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+<link rel="preload" href="/fonts/ruby-jurgen-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/fonts/ruby-jurgen-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/invitation.css">
 </head>
 <body>
