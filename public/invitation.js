@@ -721,9 +721,9 @@ this.path([[x - 92, y - 24], [x - 70, y - 4], [x, y + 2], [x + 80, y - 6], [x + 
 this.ell(x + 78, y - 14, 5, 5, { w: 2 }); this.ell(x + 79, y - 14, 1.5, 1.5, { w: 2, fill: '#111' });
 this.path([[x + 4, y - 18], [x + 8, y - 142]], { w: 4, sharp: true });
 this.path([[x + 8, y - 140], [x - 72, y - 30], [x + 72, y - 26]], { closed: true, sharp: true, w: 4, fill: '#fff' });
-this.text('Ruby', x + 8, y - 86, 17); this.heartShape(x + 6, y - 66, 7, true); this.text('Jürgen', x + 6, y - 45, 17);
-this.head('L', x - 40, y - 18, 54, false);
-this.head('R', x + 44, y - 18, 56, true);
+this.text('Ruby', x + 8, y - 96, 15); this.heartShape(x + 6, y - 78, 6, true); this.text('Jürgen', x + 6, y - 60, 15);
+this.head('L', x - 50, y - 8, 36, false);
+this.head('R', x + 52, y - 8, 36, true);
 }
 
 titleScene() {
