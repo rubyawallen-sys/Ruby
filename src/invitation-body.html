@@ -1,0 +1,235 @@
+<div class="site-shell">
+<svg aria-hidden="true" width="0" height="0" style="position: absolute; width: 0; height: 0; overflow: hidden">
+<filter id="boil1"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="1"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4"></feDisplacementMap></filter>
+<filter id="boil2"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="7"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4"></feDisplacementMap></filter>
+<filter id="boil3"><feTurbulence type="fractalNoise" baseFrequency="0.03" numOctaves="2" seed="13"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="4"></feDisplacementMap></filter>
+<filter id="rough" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="4"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="5.5"></feDisplacementMap></filter>
+<filter id="roughline" x="-2%" y="-800%" width="104%" height="1700%"><feTurbulence type="fractalNoise" baseFrequency="0.02" numOctaves="2" seed="11"></feTurbulence><feDisplacementMap in="SourceGraphic" scale="7"></feDisplacementMap></filter>
+</svg>
+<audio id="gamelan-audio" loop preload="auto"><source src="/assets/f4d5bcfcae5b00ad8b0d6a06e96ce6fc.webm" type="audio/webm"><source src="/assets/0412feee5589e7731398d6fa4df954b4.mp4" type="audio/mp4"></audio>
+
+<div id="intro">
+<div id="postcard" style="box-sizing: border-box; min-height: min(100vh, 900px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px; padding: 32px 16px; text-align: center; letter-spacing: 0.04em">
+<p style="margin: 0; display: inline-flex; align-items: center; gap: 10px; font-size: 20px">
+<svg id="clock-sun" aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"></path></svg>
+<svg id="clock-moon" hidden aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
+<span id="island-time">Right now on Nusa Lembongan</span>
+</p>
+<div style="width: 100%; max-width: 780px">
+<div id="postcard-front" class="sk frame" style="background: var(--paper); border-radius: 12px; padding: 30px 30px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div class="pc-grid" style="display: grid; grid-template-columns: 1.15fr 2px 1fr; gap: 28px; text-align: left">
+<div style="display: flex; flex-direction: column; gap: 18px">
+<p style="margin: 0; font-size: clamp(34px, 5vw, 50px); line-height: 1.05">Dear <span data-guest-name>{{GUEST_NAME}}</span>,</p>
+<p style="margin: 0; font-size: 21px">Something is happening on a small island next July, and it would not be the same without you.</p>
+<p style="margin: 0; font-size: 21px">Love, Ruby &amp; Jürgen</p>
+</div>
+<div aria-hidden="true" class="pc-line" style="background: var(--ink); width: 2px; filter: url(#rough)"></div>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
+<svg aria-hidden="true" class="boil" width="118" height="96" viewBox="0 0 118 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="46" cy="48" r="40"></circle><circle cx="46" cy="48" r="31" stroke-dasharray="3 5"></circle><text x="46" y="44" text-anchor="middle" fill="currentColor" stroke="none" font-family="'Ruby Jurgen Hand', sans-serif" font-size="10" textLength="54" lengthAdjust="spacingAndGlyphs">NUSA LEMBONGAN</text><text x="46" y="60" text-anchor="middle" fill="currentColor" stroke="none" font-family="'Ruby Jurgen Hand', sans-serif" font-size="13">23.07.27</text><path d="M84 30c6-4 10 4 16 0s10 4 16 0M84 48c6-4 10 4 16 0s10 4 16 0M84 66c6-4 10 4 16 0s10 4 16 0"></path></svg>
+<div class="sk" style="--fill: #fff; flex: none; width: 96px; padding: 7px; box-sizing: border-box">
+<div style="border: 2px dotted var(--ink); padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<img class="boil" src="/assets/1c2a749a0dddb8bffef23cf632ef1b0d.png" alt="" style="width: 62px; height: auto; display: block">
+<span style="font-size: 12px; line-height: 1.1">Lembongan</span>
+</div>
+</div>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; font-size: 21px">
+<p style="margin: 0; padding-bottom: 6px; border-bottom: 2px solid var(--ink)"><span data-guest-name>{{GUEST_NAME}}</span></p>
+<p style="margin: 0; padding-bottom: 6px; border-bottom: 2px solid var(--ink)">Wherever you are</p>
+<p style="margin: 0; padding-bottom: 6px; border-bottom: 2px solid var(--ink)">Planet Earth</p>
+</div>
+</div>
+</div>
+<div style="display: flex; justify-content: center">
+<button type="button" id="turn-over" class="sk pill pill-button" style="--fill: var(--ink)">Turn it over</button>
+</div>
+</div>
+<div id="postcard-back" hidden class="flipin sk frame" style="background: var(--paper); border-radius: 12px; padding: 30px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+<div class="beat" style="width: 130px"><img class="boil" src="/assets/c43f8ec45037325b9d16804b53f9f8c5.png" alt="" style="width: 130px; height: auto; display: block"></div>
+<p style="margin: 0; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.05">Greetings from Nusa Lembongan</p>
+<p style="margin: 0; font-size: 21px">We have something to tell you. But first, you have to get here.</p>
+<button type="button" id="start-trip" class="sk pill pill-button" style="--fill: var(--ink)">Let's go</button>
+</div>
+</div>
+<button type="button" class="skip-link" data-enter>Skip to the invitation</button>
+</div>
+
+<div id="trip" hidden style="box-sizing: border-box; min-height: min(100vh, 900px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px 28px; text-align: center; letter-spacing: 0.04em">
+<h1 class="game-h1" style="margin: 0; font-weight: 400; font-size: clamp(32px, 5vw, 48px); line-height: 1.05">Get to the party</h1>
+<p class="rotate-tip" style="margin: 0; font-size: 20px">Tip: turn your phone sideways for a bigger game</p>
+<div id="gameframe" tabindex="0" aria-label="Game. Press space or tap to jump." class="sk frame gameframe" style="width: 100%; outline: none; padding: 6px; box-sizing: border-box; line-height: 0">
+<canvas id="trip-canvas" width="960" height="540" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; touch-action: manipulation; cursor: pointer; background: #fff; border-radius: 6px"></canvas>
+</div>
+<button type="button" id="toggle-sound" aria-pressed="true" class="sk pill" style="--fill: #fff; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: transparent; color: var(--ink); font: inherit; font-size: 20px; letter-spacing: inherit; text-transform: uppercase; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H2v6h4l5 4V5z"></path><g id="sound-on-icon"><path d="M15.5 8.5a5 5 0 0 1 0 7"></path><path d="M19 5a10 10 0 0 1 0 14"></path></g><g id="sound-off-icon" hidden><path d="m17 9 5 6"></path><path d="m22 9-5 6"></path></g></svg>
+<span id="sound-label">Sound on</span>
+</button>
+<div id="trip-help" style="display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 12px 28px; font-size: 22px">
+<p style="margin: 0">Tap the gong to begin, then tap or press space to jump</p>
+<button type="button" class="skip-link" data-enter>Skip to the invitation</button>
+</div>
+<button type="button" id="open-invitation" hidden class="pop sk pill pill-button" data-enter style="--fill: var(--ink); min-height: 56px; padding: 0 36px; font-size: 26px">Open the invitation</button>
+</div>
+</div>
+
+<div id="invitation" hidden>
+<header class="site-header" style="padding: 16px 24px; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 16px">
+<div style="max-width: 1120px; width: 100%; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<a href="#top" style="font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 30px; letter-spacing: 0.05em; text-decoration: none; text-transform: uppercase">Ruby &amp; Jürgen</a>
+<nav aria-label="Sections" style="display: flex; flex-wrap: wrap; gap: 28px; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 22px; letter-spacing: 0.05em; text-transform: uppercase">
+<a href="#weekend" style="text-decoration: none">The weekend</a>
+<a href="#travel" style="text-decoration: none">Getting there</a>
+<a href="#stay" style="text-decoration: none">Where to stay</a>
+<a href="#rsvp" class="sk pill" style="text-decoration: none; padding: 4px 20px">RSVP</a>
+<button type="button" id="toggle-music" aria-pressed="false" class="sk pill" style="--fill: #fff; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: transparent; color: var(--ink); font: inherit; letter-spacing: inherit; text-transform: uppercase; cursor: pointer">
+<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
+<span id="music-label">Play gamelan</span>
+</button>
+</nav>
+</div>
+</header>
+
+<section id="top" style="max-width: 1120px; margin: 0 auto; padding: 16px 24px 96px; display: flex; flex-direction: column; align-items: center; gap: 28px; text-align: center">
+<div role="img" aria-label="Our wedding in Bali. Ruby and Jürgen." style="position: relative; width: 100%; max-width: 640px; aspect-ratio: 1400 / 430">
+<div class="w1" style="position: absolute; inset: 0"><img class="boil" src="/assets/d68e4ffebe63d88b14d26d126ba71a3d.png" alt="" style="width: 100%; height: auto; display: block"></div>
+<div class="w2" style="position: absolute; inset: 0"><img class="boil" src="/assets/660e1278ae29fe40d76626aa25273d4b.png" alt="" style="width: 100%; height: auto; display: block"></div>
+</div>
+<div class="floaty" role="img" aria-label="A hand-drawn heart made of two smiling faces" style="position: relative; width: 100%; max-width: 400px; aspect-ratio: 820 / 1020">
+<div class="hl" style="position: absolute; inset: 0"><img class="boil" src="/assets/6af99b2cd2276e1ff3dece9d21d512c2.png" alt="" style="width: 100%; height: auto; display: block"></div>
+<div class="hr" style="position: absolute; inset: 0"><img class="boil" src="/assets/4b4cd9652fdd892b15de099aabfd829e.png" alt="" style="width: 100%; height: auto; display: block"></div>
+</div>
+<div class="w3" style="width: 100%; max-width: 320px"><img class="boil" src="/assets/3184e9f41a044258cdac555620ba8aef.png" alt="23.07.27" style="width: 100%; height: auto; display: block"></div>
+<div role="img" aria-label="A hand-drawn canang sari offering" style="width: 120px">
+<svg class="boil" viewBox="0 0 120 120" width="120" height="120" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" style="display: block; overflow: visible">
+<g class="tray"><path d="M20 26 L100 24 L98 98 L22 100 Z" fill="#fff"></path><path d="M20 26 l8 7 l8-7 l8 7 l8-7 l8 7 l8-7 l8 7 l8-7 l8 7 l8-7"></path><path d="M30 38 L90 37 L89 88 L31 89 Z" stroke-dasharray="2 5"></path></g>
+<g class="pt p1"><circle cx="44" cy="42" r="6" fill="#fff"></circle><circle cx="35" cy="50" r="6" fill="#fff"></circle><circle cx="53" cy="50" r="6" fill="#fff"></circle><circle cx="44" cy="58" r="6" fill="#fff"></circle><circle cx="44" cy="50" r="2.5" fill="currentColor"></circle></g>
+<g class="pt p2"><circle cx="76" cy="42" r="6" fill="currentColor"></circle><circle cx="67" cy="50" r="6" fill="currentColor"></circle><circle cx="85" cy="50" r="6" fill="currentColor"></circle><circle cx="76" cy="58" r="6" fill="currentColor"></circle><circle cx="76" cy="50" r="3" fill="#fff"></circle></g>
+<g class="pt p3"><circle cx="76" cy="66" r="6" fill="#fff"></circle><circle cx="67" cy="74" r="6" fill="#fff"></circle><circle cx="85" cy="74" r="6" fill="#fff"></circle><circle cx="76" cy="82" r="6" fill="#fff"></circle><circle cx="76" cy="74" r="2.5" fill="currentColor"></circle></g>
+<g class="pt p4"><path d="M44 66 l4 8 l-4 8 l-4-8 Z" fill="currentColor"></path><path d="M36 74 l8 4 l8-4 l-8-4 Z" fill="#fff"></path><circle cx="44" cy="74" r="2.5" fill="#fff"></circle></g>
+<g class="tray"><path d="M60 62 L66 4" stroke-width="2"></path><path d="M66 4 c4 -4 -2 -8 2 -12" stroke-width="1.6"></path></g>
+</svg>
+</div>
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 24px; letter-spacing: 0.06em; text-transform: uppercase" class="fi">Nusa Lembongan, Indonesia</p>
+</section>
+
+<section class="skt" style="padding: 72px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 32px">
+<h2 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase">A few from us</h2>
+<div class="film" role="group" aria-label="Short clips from Nusa Lembongan" style="background: var(--ink); padding: 30px 0 30px 12px; box-sizing: border-box; border-radius: 6px; overflow: hidden">
+<div class="reel" style="display: flex; width: max-content">
+<video class="clip" aria-label="Riding a scooter down a leafy lane" src="/assets/d313a764712aabb18c9128434e79542d.mp4" poster="/assets/3720475bf672557e8997df3a485f8c16.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="Walking out to the clifftop bar" src="/assets/bd1a78d273a840b3de13068d2edb6017.mp4" poster="/assets/0a97b5b448d6ab2ef3a114d494ef08e9.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="Waves rolling in under a bright sky" src="/assets/a651a54c4a16c7d1754d7efb7f4e5b1d.mp4" poster="/assets/5454edceacdc30b264237addf01cc8dd.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="The morning market" src="/assets/47b7cc04b797b9ec8da210b33966d65b.mp4" poster="/assets/659408a1e27a6e2dfe9418eda4921ccd.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="Sketching the island in a notebook" src="/assets/7534ff8290c4f375646aef05a777cdc6.mp4" poster="/assets/ea53048de2016ae97a32b91db2aae503.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="An evening walk past the warungs" src="/assets/1523087a2e33c73381f1dcfe3cc997c3.mp4" poster="/assets/29b0fbf5ffa585825ddf6f80fdf9ed7d.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="A woodcarver at work" src="/assets/dc8896d4a4ce70579f9a4b12eb894d75.mp4" poster="/assets/758d55426fdd5b45f9ead2032bbc5e63.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="Scooters on the main street" src="/assets/540fe2ad026ec0835dd039d3a13ee835.mp4" poster="/assets/c5d13b1d766858fc6a65afb5e8fed243.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="Ruby walking at night" src="/assets/19f8fb31f48b8555cb12e29687fc710e.mp4" poster="/assets/f8fe029c6cfc737d596611addbbda71d.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="Hands drawing" src="/assets/3ae4ccc8dc4858958c1bfb333d94dd32.mp4" poster="/assets/d999b1ca3fc01127b3836da57d57b0d6.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="A shop full of carved masks" src="/assets/be3937b645b91f0265e4add038dfbf6f.mp4" poster="/assets/3b462a83538f022967611c6009fead27.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-label="Night lights along the road" src="/assets/a878d00406577062421a36fc3dd6a3cc.mp4" poster="/assets/689ad9d8db6e14b7d5faf641876186be.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/d313a764712aabb18c9128434e79542d.mp4" poster="/assets/3720475bf672557e8997df3a485f8c16.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/bd1a78d273a840b3de13068d2edb6017.mp4" poster="/assets/0a97b5b448d6ab2ef3a114d494ef08e9.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/a651a54c4a16c7d1754d7efb7f4e5b1d.mp4" poster="/assets/5454edceacdc30b264237addf01cc8dd.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/47b7cc04b797b9ec8da210b33966d65b.mp4" poster="/assets/659408a1e27a6e2dfe9418eda4921ccd.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/7534ff8290c4f375646aef05a777cdc6.mp4" poster="/assets/ea53048de2016ae97a32b91db2aae503.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/1523087a2e33c73381f1dcfe3cc997c3.mp4" poster="/assets/29b0fbf5ffa585825ddf6f80fdf9ed7d.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/dc8896d4a4ce70579f9a4b12eb894d75.mp4" poster="/assets/758d55426fdd5b45f9ead2032bbc5e63.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/540fe2ad026ec0835dd039d3a13ee835.mp4" poster="/assets/c5d13b1d766858fc6a65afb5e8fed243.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/19f8fb31f48b8555cb12e29687fc710e.mp4" poster="/assets/f8fe029c6cfc737d596611addbbda71d.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/3ae4ccc8dc4858958c1bfb333d94dd32.mp4" poster="/assets/d999b1ca3fc01127b3836da57d57b0d6.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/be3937b645b91f0265e4add038dfbf6f.mp4" poster="/assets/3b462a83538f022967611c6009fead27.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+<video class="clip" aria-hidden="true" src="/assets/a878d00406577062421a36fc3dd6a3cc.mp4" poster="/assets/689ad9d8db6e14b7d5faf641876186be.jpg" muted loop playsinline preload="none" style="display: block; flex: none; width: 180px; height: 240px; margin-right: 12px; object-fit: cover; border-radius: 3px; background: #2A2926"></video>
+</div>
+</div>
+</div>
+</section>
+
+<section id="weekend" class="skt" style="padding: 88px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
+<h2 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase">The weekend</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<article class="sk" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase">Friday 23 July</p>
+<h3 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em">The ceremony</h3>
+<p style="margin: 0">At sunset, then food, fire and music into the night.</p>
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 19px; text-transform: uppercase">Please arrive at 4:15pm · Location to follow</p>
+</article>
+<article class="sk" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase">Saturday 24 July</p>
+<h3 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em">Long lunch</h3>
+<p style="margin: 0">Long lunch from 3pm, then we party into the night.</p>
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 19px; text-transform: uppercase">From 3pm · Location to follow</p>
+</article>
+<article class="sk" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 20px; letter-spacing: 0.04em; text-transform: uppercase">Sunday 25 July</p>
+<h3 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 34px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em">Pontoon day</h3>
+<p style="margin: 0">Swimming, drinks and one more dance, out on the water at Lago's pontoon.</p>
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 19px; text-transform: uppercase">{{PONTOON_TIME}} · Lago pontoon</p>
+</article>
+</div>
+</div>
+</section>
+
+<section class="skt" style="padding: 88px 24px">
+<div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 64px">
+<div id="travel" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase">Getting there</h2>
+<p style="margin: 0">Fly into Bali (Denpasar). Nusa Lembongan is a short fast-boat ride from Sanur. We'll send boat times and tips closer to the date.</p>
+<p style="margin: 0">We'd love you to stay the whole weekend, arriving by Friday morning and leaving on Monday 26 July.</p>
+</div>
+<div id="stay" style="display: flex; flex-direction: column; gap: 16px">
+<h2 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 48px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase">Where to stay</h2>
+<p style="margin: 0">{{WHERE_TO_STAY}}</p>
+<p style="margin: 0">Need help finding a room? Tell us on your RSVP and we'll sort it out with you.</p>
+</div>
+</div>
+</section>
+
+<section id="rsvp" class="skt" style="background: #F4F1EA; padding: 88px 24px">
+<form id="rsvp-form" style="max-width: 760px; margin: 0 auto; display: flex; flex-direction: column; gap: 28px">
+<div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px">
+<div style="display: flex; flex-direction: column; gap: 8px">
+<h2 style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-weight: 400; font-size: 64px; line-height: 1; letter-spacing: 0.06em; text-transform: uppercase">RSVP</h2>
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 22px; text-transform: uppercase">{{RSVP_DEADLINE}}</p>
+</div>
+<div class="beat" style="width: 120px"><img class="boil" src="/assets/c43f8ec45037325b9d16804b53f9f8c5.png" alt="Hand-drawn heart of two smiling faces" style="width: 120px; height: auto; display: block"></div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 400">Your name<span class="sk sk-in" style="--fill: #fff; display: block"><input id="rsvp-name" name="name" type="text" required maxlength="80" autocomplete="name" style="display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; background: transparent; outline: none"></span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 400">Phone or WhatsApp<span class="sk sk-in" style="--fill: #fff; display: block"><input id="rsvp-phone" name="phone" type="tel" maxlength="40" autocomplete="tel" style="display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; background: transparent; outline: none"></span></label>
+</div>
+<fieldset style="margin: 0; padding: 0; border: 0; display: flex; flex-direction: column; gap: 10px">
+<legend style="font-weight: 400; padding: 0; margin-bottom: 10px">Which days can you join us?</legend>
+<label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" class="skc" name="days" value="friday">Friday · The ceremony</label>
+<label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" class="skc" name="days" value="saturday">Saturday · Long lunch and party</label>
+<label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" class="skc" name="days" value="sunday">Sunday · Pontoon day</label>
+<label style="display: flex; gap: 12px; align-items: center; min-height: 44px"><input type="checkbox" class="skc" name="days" value="declined" id="rsvp-declined">Sadly, I can't make it</label>
+</fieldset>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 400">Arriving on Lembongan<span class="sk sk-in" style="--fill: #fff; display: block"><input id="rsvp-arriving" name="arriving" type="date" style="display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; background: transparent; outline: none"></span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 400">Leaving<span class="sk sk-in" style="--fill: #fff; display: block"><input id="rsvp-leaving" name="leaving" type="date" style="display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; background: transparent; outline: none"></span></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 400">Where are you staying? Or would you like help finding a room?<span class="sk sk-in" style="--fill: #fff; display: block"><input id="rsvp-accommodation" name="accommodation" type="text" maxlength="300" style="display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; background: transparent; outline: none"></span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 400">Anything you can't eat?<span class="sk sk-in" style="--fill: #fff; display: block"><input id="rsvp-dietary" name="dietary" type="text" maxlength="300" style="display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; background: transparent; outline: none"></span></label>
+<label style="display: flex; flex-direction: column; gap: 6px; font-weight: 400">One song that will get you dancing<span class="sk sk-in" style="--fill: #fff; display: block"><input id="rsvp-song" name="song" type="text" maxlength="200" style="display: block; width: 100%; box-sizing: border-box; padding: 12px 14px; border: 0; background: transparent; outline: none"></span></label>
+<label hidden>Website<input id="rsvp-website" name="website" type="text" tabindex="-1" autocomplete="off"></label>
+<p id="rsvp-status" class="rsvp-status" role="status" aria-live="polite"></p>
+<button type="submit" id="rsvp-send" class="sk pill" style="--fill: var(--ink); align-self: flex-start; min-height: 52px; padding: 0 36px; background: transparent; color: #fff; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 24px; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer">Send</button>
+</form>
+<div id="rsvp-thanks" class="rsvp-thanks" hidden>
+<div class="beat" style="width: 120px"><img class="boil" src="/assets/c43f8ec45037325b9d16804b53f9f8c5.png" alt="" style="width: 120px; height: auto; display: block"></div>
+<h2>Thank you</h2>
+<p id="rsvp-thanks-copy">We've got your reply, and we can't wait to see you on Lembongan.</p>
+</div>
+</section>
+
+<footer class="skt" style="padding: 56px 24px 64px; display: flex; flex-direction: column; align-items: center; gap: 12px; text-align: center">
+<div class="sway" style="width: 140px"><img class="boil" src="/assets/1c2a749a0dddb8bffef23cf632ef1b0d.png" alt="Hand-drawn smiling sun" style="width: 140px; height: auto; display: block"></div>
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 28px; letter-spacing: 0.05em; text-transform: uppercase">See you in Bali</p>
+<p style="margin: 0; font-family: 'Ruby Jurgen Hand', 'DM Sans', sans-serif; font-size: 19px; text-transform: uppercase">Questions? <a href="mailto:{{CONTACT_EMAIL}}">{{CONTACT_EMAIL}}</a></p>
+</footer>
+</div>
+</div>
