@@ -13,6 +13,8 @@
         playing: false,
       };
       this.dead = false;
+      this.musicStoppedByUser = false;
+      this.musicFallbackArmed = false;
     }
 
     isEntered() {
@@ -121,11 +123,13 @@
         if (!a) return;
         a.muted = false;
         if (a.paused) {
+          this.musicStoppedByUser = false;
           a.volume = 0.55;
           const p = a.play();
           if (p && p.catch) p.catch(() => this.setState({ playing: false }));
           this.setState({ playing: true, muted: false });
         } else {
+          this.musicStoppedByUser = true;
           a.pause();
           this.setState({ playing: false });
         }
@@ -279,14 +283,49 @@ this.dead = true; if (this.raf) cancelAnimationFrame(this.raf);
 const a = document.getElementById('gamelan-audio');
 const muted = !!(this.state && this.state.muted);
 let playing = false;
-if (a && !a.paused && !muted) {
-playing = true; let v = a.volume;
+if (a && !muted && !this.musicStoppedByUser) {
+if (a.paused) {
+a.volume = Math.max(a.volume || 0, 0.45);
+const p = a.play();
+if (p && p.catch) p.catch(() => {});
+}
+playing = true;
+let v = a.volume;
 const iv = setInterval(() => { v = Math.min(0.55, v + 0.04); a.volume = v; if (v >= 0.55) clearInterval(iv); }, 90);
 }
 this.setState({ entered: true, playing: playing });
 this.startFilm();
 try { window.scrollTo(0, 0); } catch (e) {}
 }
+    startPostcardMusic() {
+      if (this.musicStoppedByUser || (this.state && this.state.muted)) return;
+      const a = document.getElementById("gamelan-audio");
+      if (!a) return;
+      a.muted = false;
+      a.volume = 0.45;
+      const markPlaying = () => this.setState({ playing: true, muted: false });
+      const armFallback = () => {
+        if (this.musicFallbackArmed) return;
+        this.musicFallbackArmed = true;
+        const start = () => {
+          document.removeEventListener("pointerdown", start, true);
+          document.removeEventListener("click", start, true);
+          document.removeEventListener("keydown", start, true);
+          if (this.musicStoppedByUser || (this.state && this.state.muted)) return;
+          a.muted = false;
+          const p = a.play();
+          if (p && p.then) p.then(markPlaying).catch(() => {});
+          else markPlaying();
+        };
+        document.addEventListener("pointerdown", start, true);
+        document.addEventListener("click", start, true);
+        document.addEventListener("keydown", start, true);
+      };
+      const p = a.play();
+      if (p && p.then) p.then(markPlaying).catch(armFallback);
+      else if (a.paused) armFallback();
+      else markPlaying();
+    }
 startFilm(tries) {
 const n = tries || 0;
 const vids = Array.from(document.querySelectorAll('video.clip'));
@@ -961,6 +1000,7 @@ this.ell(x, y, s * 0.18, s * 0.18, { w: 1.5, fill: '#111', j: 0.3 });
     app.bind();
     app.render();
     app.readGuest();
+    app.startPostcardMusic();
     app.tickClock();
     app.clockIv = setInterval(() => app.tickClock(), 20000);
   }
