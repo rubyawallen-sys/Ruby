@@ -99,6 +99,11 @@
         musicBtn.style.color = playing ? "#fff" : "#2A2926";
       }
       if (musicLabel) musicLabel.textContent = playing ? "Pause gamelan" : "Play gamelan";
+      if (window.paintJuergenFrames) {
+        window.paintJuergenFrames();
+        requestAnimationFrame(() => window.paintJuergenFrames && window.paintJuergenFrames());
+        setTimeout(() => window.paintJuergenFrames && window.paintJuergenFrames(), 700);
+      }
     }
 
     bind() {

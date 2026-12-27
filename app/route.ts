@@ -45,6 +45,7 @@ export async function GET(request: Request) {
 </head>
 <body>
 ${body}
+<script src="/frames.js" defer></script>
 <script src="/invitation.js" defer></script>
 </body>
 </html>`;

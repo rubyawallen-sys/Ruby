@@ -77,22 +77,31 @@ a:hover { color: #555; }
 
 .w1, .w2, .w3 { clip-path: inset(0 0 0 0); }
 
-.sk { position: relative; isolation: isolate; border: 0; }
+.sk { position: relative; isolation: isolate; border: 0; overflow: visible; }
 .sk::before {
   content: "";
   position: absolute;
-  inset: 0;
+  inset: 4px;
   z-index: -1;
-  border: 2.8px solid var(--ink);
-  border-radius: var(--r, 7px 16px 9px 14px / 14px 8px 16px 9px);
-  background: var(--fill, transparent);
-  filter: url(#rough);
+  border: 0;
+  border-radius: 0;
+  background: transparent;
   pointer-events: none;
 }
-.sk.pill::before { --r: 40px 28px 44px 30px / 30px 44px 28px 40px; }
-.sk:nth-of-type(2n)::before { transform: rotate(-0.4deg); }
-.sk:nth-of-type(2n + 1)::before { transform: rotate(0.35deg); }
-.sk-in:focus-within::before { border-width: 3.5px; }
+.sk.pill::before { border-radius: 0; }
+.sk-in:focus-within .jurgen-frame path { stroke-width: 1.45; }
+.jurgen-frame,
+.jurgen-fill {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.jurgen-fill { z-index: -1; }
+.jurgen-frame { z-index: 4; }
+.jurgen-frame path { vector-effect: non-scaling-stroke; }
 
 .skt { position: relative; }
 .skt::before {
@@ -114,16 +123,20 @@ a:hover { color: #555; }
   width: 26px;
   height: 26px;
   margin: 0;
-  border: 2.5px solid var(--ink);
-  border-radius: 4px 8px 5px 7px;
-  background: #fff;
-  filter: url(#rough);
+  border: 0;
+  border-radius: 0;
+  background: #fff url("/frames/square-check.svg") center / 100% 100% no-repeat;
   cursor: pointer;
 }
-.skc:checked { background: var(--ink); box-shadow: inset 0 0 0 4px #fff; }
+.skc:checked {
+  background-color: var(--ink);
+  background-image: url("/frames/square-check-on.svg");
+  box-shadow: inset 0 0 0 5px #fff;
+}
 .skc:focus-visible, .sk:focus-visible { outline: 2px dashed var(--ink); outline-offset: 4px; }
 
-.frame::before { z-index: 1; border-width: 3.2px; }
+.frame::before { z-index: 1; }
+.info-panel { padding: 46px 44px 38px; background: transparent; }
 .gameframe { max-width: min(960px, calc((100vh - 230px) * 16 / 9)); }
 .rotate-tip { display: none; }
 
@@ -318,6 +331,7 @@ input { font-size: 20px; }
   margin: 0 auto;
   padding: 108px 28px 36px;
   border: 0;
+  overflow: visible;
   background: #FFFFFF;
   color: var(--ink);
   box-shadow:
@@ -371,7 +385,6 @@ input { font-size: 20px; }
 .envelope-pocket {
   position: absolute;
   inset: 18px 12px 12px;
-  border: 2px solid rgba(42, 41, 38, 0.16);
   pointer-events: none;
 }
 
@@ -381,8 +394,8 @@ input { font-size: 20px; }
   right: 22px;
   z-index: 3;
   width: 72px;
-  padding: 6px 4px 5px;
-  border: 2px dotted var(--ink);
+  padding: 8px 4px 6px;
+  border: 0;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -479,6 +492,7 @@ input { font-size: 20px; }
     font-size: 14px;
     padding: 5px 10px;
   }
+  #postcard .landing-card { padding: 8px; }
   #postcard .postcard-card {
     padding: 20px 18px 16px !important;
     gap: 14px !important;

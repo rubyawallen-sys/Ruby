@@ -19,19 +19,19 @@
 <svg id="clock-moon" hidden aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"></path></svg>
 <span id="island-time">Right now on Nusa Lembongan</span>
 </p>
-<button type="button" id="envelope" class="envelope sk frame" aria-label="Open the envelope">
+<button type="button" id="envelope" class="envelope sk frame" data-frame="landscape-left" aria-label="Open the envelope">
 <span class="envelope-flap" aria-hidden="true"></span>
 <svg class="envelope-lines" aria-hidden="true" viewBox="0 0 560 320" preserveAspectRatio="none">
 <path d="M22 20 L280 132 L538 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"></path>
 </svg>
-<span class="envelope-stamp" aria-hidden="true">
+<span class="envelope-stamp sk" data-frame="square" aria-hidden="true" style="--fill: #fff">
 <img src="/assets/1c2a749a0dddb8bffef23cf632ef1b0d.png" alt="">
 <span>Lembongan</span>
 </span>
 <span class="envelope-to">For <span data-guest-name>{{GUEST_NAME}}</span></span>
 <span class="envelope-cue">Tap to open</span>
 </button>
-<div id="postcard-front" hidden class="sk frame postcard-card" style="background: #FFFFFF; border-radius: 12px; padding: 30px 30px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
+<div id="postcard-front" hidden class="sk frame postcard-card" style="--fill: #fff; background: #FFFFFF; border-radius: 0; padding: 30px 30px 26px; box-sizing: border-box; display: flex; flex-direction: column; gap: 22px">
 <div class="pc-grid" style="display: grid; grid-template-columns: 1.15fr 2px 1fr; gap: 28px; text-align: left">
 <div style="display: flex; flex-direction: column; gap: 18px">
 <p style="margin: 0; font-size: clamp(34px, 5vw, 50px); line-height: 1.12; font-weight: 700">Dear <span data-guest-name>{{GUEST_NAME}}</span>,</p>
@@ -42,8 +42,8 @@
 <div style="display: flex; flex-direction: column; gap: 20px">
 <div style="display: flex; justify-content: space-between; align-items: flex-start; gap: 12px">
 <svg aria-hidden="true" class="boil" width="118" height="96" viewBox="0 0 118 96" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="46" cy="48" r="40"></circle><circle cx="46" cy="48" r="31" stroke-dasharray="3 5"></circle><text x="46" y="44" text-anchor="middle" fill="currentColor" stroke="none" font-family="'Ruby Jurgen Hand'" font-weight="700" font-size="11" textLength="54" lengthAdjust="spacingAndGlyphs">NUSA LEMBONGAN</text><text x="46" y="60" text-anchor="middle" fill="currentColor" stroke="none" font-family="'Ruby Jurgen Hand'" font-weight="700" font-size="13">23.07.27</text><path d="M84 30c6-4 10 4 16 0s10 4 16 0M84 48c6-4 10 4 16 0s10 4 16 0M84 66c6-4 10 4 16 0s10 4 16 0"></path></svg>
-<div class="sk" style="--fill: #fff; flex: none; width: 96px; padding: 7px; box-sizing: border-box">
-<div style="border: 2px dotted var(--ink); padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px">
+<div class="sk" data-frame="square" style="--fill: #fff; flex: none; width: 96px; padding: 7px; box-sizing: border-box">
+<div style="padding: 8px 4px 6px; display: flex; flex-direction: column; align-items: center; gap: 4px">
 <img class="boil" src="/assets/1c2a749a0dddb8bffef23cf632ef1b0d.png" alt="" style="width: 62px; height: auto; display: block">
 <span style="font-size: 14px; line-height: 1.15; font-weight: 700">Lembongan</span>
 </div>
@@ -60,7 +60,7 @@
 <button type="button" id="turn-over" class="sk pill pill-button" style="--fill: var(--ink)">Turn it over</button>
 </div>
 </div>
-<div id="postcard-back" hidden class="flipin sk frame postcard-card" style="background: #FFFFFF; border-radius: 12px; padding: 30px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
+<div id="postcard-back" hidden class="flipin sk frame postcard-card" style="--fill: #fff; background: #FFFFFF; border-radius: 0; padding: 30px; box-sizing: border-box; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px">
 <div class="beat" style="width: 130px"><img class="boil" src="/assets/c43f8ec45037325b9d16804b53f9f8c5.png" alt="" style="width: 130px; height: auto; display: block"></div>
 <p style="margin: 0; font-size: clamp(30px, 4.4vw, 44px); line-height: 1.12; font-weight: 700">Greetings from Nusa Lembongan</p>
 <p style="margin: 0; font-size: 21px">We have something to tell you. But first, you have to get here.</p>
@@ -72,7 +72,7 @@
 <div id="trip" hidden style="box-sizing: border-box; min-height: min(100vh, 900px); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; padding: 24px 16px 28px; text-align: center; letter-spacing: 0.04em">
 <h1 class="game-h1" style="margin: 0; font-weight: 700; font-size: clamp(32px, 5vw, 48px); line-height: 1.05">Get to the party</h1>
 <p class="rotate-tip" style="margin: 0; font-size: 20px">Tip: turn your phone sideways for a bigger game</p>
-<div id="gameframe" tabindex="0" aria-label="Game. Press space or tap to jump." class="sk frame gameframe" style="width: 100%; outline: none; padding: 6px; box-sizing: border-box; line-height: 0">
+<div id="gameframe" tabindex="0" aria-label="Game. Press space or tap to jump." class="sk frame gameframe" data-frame="landscape-right" style="--fill: #fff; width: 100%; outline: none; padding: 10px; box-sizing: border-box; line-height: 0">
 <canvas id="trip-canvas" width="960" height="540" style="display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; touch-action: manipulation; cursor: pointer; background: #fff; border-radius: 6px"></canvas>
 </div>
 <button type="button" id="toggle-sound" aria-pressed="true" class="sk pill" style="--fill: #fff; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 20px; background: transparent; color: var(--ink); font: inherit; font-size: 20px; letter-spacing: inherit; text-transform: uppercase; cursor: pointer">
@@ -95,7 +95,7 @@
 <a href="#weekend" style="text-decoration: none">The weekend</a>
 <a href="#travel" style="text-decoration: none">Getting there</a>
 <a href="#stay" style="text-decoration: none">Where to stay</a>
-<a href="#rsvp" class="sk pill" style="text-decoration: none; padding: 4px 20px">RSVP</a>
+<a href="#rsvp" class="sk pill" data-frame="banner" style="--fill: #fff; text-decoration: none; padding: 4px 20px">RSVP</a>
 <button type="button" id="toggle-music" aria-pressed="false" class="sk pill" style="--fill: #fff; display: inline-flex; align-items: center; gap: 10px; min-height: 44px; padding: 0 18px; background: transparent; color: var(--ink); font: inherit; letter-spacing: inherit; text-transform: uppercase; cursor: pointer">
 <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l11-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="17" cy="16" r="3"></circle></svg>
 <span id="music-label">Play gamelan</span>
@@ -165,7 +165,7 @@
 <div style="max-width: 1120px; margin: 0 auto; display: flex; flex-direction: column; gap: 48px">
 <h2 style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-weight: 700; font-size: 64px; line-height: 1.12; letter-spacing: 0.04em; text-transform: uppercase">The weekend</h2>
 <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px">
-<article class="sk" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<article class="sk" style="--fill: #fff; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase; font-weight: 700">Friday 23 July</p>
 <h3 style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-weight: 700; font-size: 34px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em">The ceremony</h3>
 <p style="margin: 0">At sunset, then food, fire and music into the night.</p>
@@ -173,7 +173,7 @@
 <p style="margin: 8px 0 0; font-family: 'Ruby Jurgen Hand'; font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase; font-weight: 700">Dress</p>
 <p style="margin: 0">Elevated island cocktail (linen, silk, dressy sandals or wedges for the land)</p>
 </article>
-<article class="sk" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<article class="sk" style="--fill: #fff; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase; font-weight: 700">Saturday 24 July</p>
 <h3 style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-weight: 700; font-size: 34px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em">Long lunch</h3>
 <p style="margin: 0">Long lunch from 3pm, then we party into the night.</p>
@@ -181,7 +181,7 @@
 <p style="margin: 8px 0 0; font-family: 'Ruby Jurgen Hand'; font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase; font-weight: 700">Dress</p>
 <p style="margin: 0">All white &amp; tonal neutrals (crisp linen, vintage lace, cream and ivory)</p>
 </article>
-<article class="sk" style="padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
+<article class="sk" style="--fill: #fff; padding: 32px 28px; display: flex; flex-direction: column; gap: 12px">
 <p style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-size: 20px; letter-spacing: 0.03em; text-transform: uppercase; font-weight: 700">Sunday 25 July</p>
 <h3 style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-weight: 700; font-size: 34px; line-height: 1.1; text-transform: uppercase; letter-spacing: 0.04em">Pontoon day</h3>
 <p style="margin: 0">Swimming, drinks and one more dance, out on the water at Lago's pontoon.</p>
@@ -195,12 +195,12 @@
 
 <section class="skt" style="padding: 88px 24px">
 <div style="max-width: 1120px; margin: 0 auto; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 64px">
-<div id="travel" style="display: flex; flex-direction: column; gap: 16px">
+<div id="travel" class="sk info-panel" style="--fill: #fff; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-weight: 700; font-size: 48px; line-height: 1.12; letter-spacing: 0.04em; text-transform: uppercase">Getting there</h2>
 <p style="margin: 0">Fly into Bali (Denpasar). Nusa Lembongan is a short fast-boat ride from Sanur. We'll send boat times and tips closer to the date.</p>
 <p style="margin: 0">We'd love you to stay the whole weekend, arriving by Friday morning and leaving on Monday 26 July.</p>
 </div>
-<div id="stay" style="display: flex; flex-direction: column; gap: 16px">
+<div id="stay" class="sk info-panel" style="--fill: #fff; display: flex; flex-direction: column; gap: 16px">
 <h2 style="margin: 0; font-family: 'Ruby Jurgen Hand'; font-weight: 700; font-size: 48px; line-height: 1.12; letter-spacing: 0.04em; text-transform: uppercase">Where to stay</h2>
 <p style="margin: 0">{{WHERE_TO_STAY}}</p>
 </div>
